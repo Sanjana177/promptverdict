@@ -1,0 +1,51 @@
+name: Prompt check
+
+on:
+  pull_request:
+    paths:
+      - examples/support_bot/prompts/baseline.txt
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  PROMPT: examples/support_bot/prompts/baseline.txt
+  CONFIG: examples/support_bot/eval.yaml
+  MODEL: llama3.2:3b # keep in step with eval.yaml
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install .
+
+      - name: Start the model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          timeout 60 sh -c 'until ollama list; do sleep 1; done'
+          ollama pull "$MODEL"
+
+      - name: Compare with the base branch
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git show "$BASE_SHA:$PROMPT" > old_prompt.txt
+          promptverdict compare old_prompt.txt "$PROMPT" -c "$CONFIG" --markdown report.md
+
+      - name: Publish the report
+        if: always() && hashFiles('report.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          # Pull requests from forks have a read-only token, so commenting may fail there.
+          gh pr comment "$PR" --body-file report.md || echo "Could not comment; see the summary."

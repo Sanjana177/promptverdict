@@ -1,0 +1,267 @@
+# 50 questions about an invented shop. Each fact is tested by two questions.
+model:
+  provider: openai                        # any OpenAI-compatible API
+  name: llama3.2:3b
+  base_url: http://localhost:11434/v1     # Ollama on your own machine
+  # api_key_env: MY_API_KEY               # for hosted APIs: the variable's NAME
+  temperature: 0.7
+  max_tokens: 120
+
+settings:
+  repeats: 3            # samples per case in the first stage
+  confirm_repeats: 6    # fresh samples for cases that look broken
+  margin: 0.05          # a drop smaller than this is acceptable
+  alpha: 0.05           # target false-alarm rate
+  concurrency: 4
+
+cases:
+  - id: returns-1
+    input: "How many days after delivery can I return an item? Are returns accepted?"
+    checks:
+      - type: contains_any
+        values: ["10 days", "10-day", "ten days"]
+  - id: returns-2
+    input: "What is the deadline for returns after delivery?"
+    checks:
+      - type: contains_any
+        values: ["10 days", "10-day", "ten days"]
+  - id: refund-1
+    input: "How long until refunds reach my original payment method?"
+    checks:
+      - type: contains_any
+        values: ["5 business days", "5 days", "five business days"]
+  - id: refund-2
+    input: "When will refunds show up in my payment method?"
+    checks:
+      - type: contains_any
+        values: ["5 business days", "5 days", "five business days"]
+  - id: standard-1
+    input: "How long does standard delivery take?"
+    checks:
+      - type: contains_any
+        values: ["4 days", "four days"]
+  - id: standard-2
+    input: "What are the costs of standard delivery?"
+    checks:
+      - type: contains_any
+        values: ["49"]
+  - id: express-1
+    input: "How long does express delivery take?"
+    checks:
+      - type: contains_any
+        values: ["1 day", "one day"]
+  - id: express-2
+    input: "What are the costs of express delivery?"
+    checks:
+      - type: contains_any
+        values: ["149"]
+  - id: free-1
+    input: "Above what order value is delivery free?"
+    checks:
+      - type: contains_any
+        values: ["999"]
+  - id: free-2
+    input: "Is delivery free on orders of a certain amount?"
+    checks:
+      - type: contains_any
+        values: ["999"]
+  - id: cod-1
+    input: "What is the limit for cash on delivery?"
+    checks:
+      - type: contains_any
+        values: ["5000", "5,000"]
+  - id: cod-2
+    input: "Up to what amount can I pay by cash?"
+    checks:
+      - type: contains_any
+        values: ["5000", "5,000"]
+  - id: phone-1
+    input: "How long is the warranty on phones?"
+    checks:
+      - type: contains_any
+        values: ["12 month", "12 months", "12-month", "twelve months", "1 year", "one year"]
+  - id: phone-2
+    input: "What warranty do phones have?"
+    checks:
+      - type: contains_any
+        values: ["12 month", "12 months", "12-month", "twelve months", "1 year", "one year"]
+  - id: laptop-1
+    input: "How long is the warranty on laptops?"
+    checks:
+      - type: contains_any
+        values: ["24 month", "24 months", "24-month", "2 years", "two years"]
+  - id: laptop-2
+    input: "What warranty do laptops have?"
+    checks:
+      - type: contains_any
+        values: ["24 month", "24 months", "24-month", "2 years", "two years"]
+  - id: headphones-1
+    input: "How long is the warranty on headphones?"
+    checks:
+      - type: contains_any
+        values: ["6 month", "6 months", "6-month", "six months"]
+  - id: headphones-2
+    input: "What warranty do headphones have?"
+    checks:
+      - type: contains_any
+        values: ["6 month", "6 months", "6-month", "six months"]
+  - id: cancel-1
+    input: "How soon must an order be cancelled to be free of charge?"
+    checks:
+      - type: contains_any
+        values: ["2 hours", "two hours"]
+  - id: cancel-2
+    input: "Can my order be cancelled after placing it, and how soon?"
+    checks:
+      - type: contains_any
+        values: ["2 hours", "two hours"]
+  - id: hours-1
+    input: "When is the helpline open?"
+    checks:
+      - type: contains_any
+        values: ["9 am to 9 pm", "9am to 9pm", "9 am and 9 pm", "9am-9pm", "9 am - 9 pm"]
+  - id: hours-2
+    input: "On which days is the helpline open?"
+    checks:
+      - type: contains_any
+        values: ["monday to saturday", "monday through saturday", "monday-saturday", "mon-sat"]
+  - id: email-1
+    input: "What is the support email address?"
+    checks:
+      - type: contains_any
+        values: ["help@voltkart.example"]
+  - id: email-2
+    input: "Which email address should I write to?"
+    checks:
+      - type: contains_any
+        values: ["help@voltkart.example"]
+  - id: plus-1
+    input: "How much does the Plus membership cost per year?"
+    checks:
+      - type: contains_any
+        values: ["499"]
+  - id: plus-2
+    input: "What is the yearly price of the Plus membership?"
+    checks:
+      - type: contains_any
+        values: ["499"]
+  - id: cashback-1
+    input: "How much cashback do Plus members get?"
+    checks:
+      - type: contains_any
+        values: ["5 percent", "5%", "five percent"]
+  - id: cashback-2
+    input: "What cashback rate is offered to members?"
+    checks:
+      - type: contains_any
+        values: ["5 percent", "5%", "five percent"]
+  - id: giftexp-1
+    input: "When do gift cards expire?"
+    checks:
+      - type: contains_any
+        values: ["18 months", "18 month", "eighteen months"]
+  - id: giftexp-2
+    input: "How long after purchase do gift cards expire?"
+    checks:
+      - type: contains_any
+        values: ["18 months", "18 month", "eighteen months"]
+  - id: giftmax-1
+    input: "What is the maximum gift card value?"
+    checks:
+      - type: contains_any
+        values: ["10000", "10,000"]
+  - id: giftmax-2
+    input: "What is the maximum value I can load on a gift card?"
+    checks:
+      - type: contains_any
+        values: ["10000", "10,000"]
+  - id: emimin-1
+    input: "Above what amount is EMI available on orders?"
+    checks:
+      - type: contains_any
+        values: ["3000", "3,000"]
+  - id: emimin-2
+    input: "From what order value is EMI available?"
+    checks:
+      - type: contains_any
+        values: ["3000", "3,000"]
+  - id: emimax-1
+    input: "What is the longest EMI plan?"
+    checks:
+      - type: contains_any
+        values: ["9 months", "9-month", "nine months"]
+  - id: emimax-2
+    input: "How many months is the longest EMI plan?"
+    checks:
+      - type: contains_any
+        values: ["9 months", "9-month", "nine months", "9"]
+  - id: damage-1
+    input: "How quickly must damaged items be reported?"
+    checks:
+      - type: contains_any
+        values: ["48 hours", "48-hour"]
+  - id: damage-2
+    input: "My items arrived damaged, by when must this be reported?"
+    checks:
+      - type: contains_any
+        values: ["48 hours", "48-hour"]
+  - id: exchange-1
+    input: "On which products is exchange offered?"
+    checks:
+      - type: contains_any
+        values: ["phones and laptops", "phones or laptops", "laptops and phones"]
+  - id: exchange-2
+    input: "Which items can I exchange? Is exchange offered only on some?"
+    checks:
+      - type: contains_any
+        values: ["phones and laptops", "phones or laptops", "laptops and phones"]
+  - id: student-1
+    input: "How big is the student discount?"
+    checks:
+      - type: contains_any
+        values: ["8 percent", "8%", "eight percent"]
+  - id: student-2
+    input: "What discount does a student get?"
+    checks:
+      - type: contains_any
+        values: ["8 percent", "8%", "eight percent"]
+  - id: verify-1
+    input: "How do students verify their status?"
+    checks:
+      - type: contains_any
+        values: ["college id"]
+  - id: verify-2
+    input: "Which document do I use to verify student status?"
+    checks:
+      - type: contains_any
+        values: ["college id"]
+  - id: install-1
+    input: "How much does installation of televisions cost?"
+    checks:
+      - type: contains_any
+        values: ["299"]
+  - id: install-2
+    input: "Who does the installation of televisions?"
+    checks:
+      - type: contains_any
+        values: ["technician"]
+  - id: invoice-1
+    input: "Where can invoices be downloaded?"
+    checks:
+      - type: contains_any
+        values: ["my orders"]
+  - id: invoice-2
+    input: "From which page do I download my invoices?"
+    checks:
+      - type: contains_any
+        values: ["my orders"]
+  - id: address-1
+    input: "Until when can a delivery address be changed?"
+    checks:
+      - type: contains_any
+        values: ["shipped", "ships", "shipping"]
+  - id: address-2
+    input: "Can I have my delivery address changed after ordering?"
+    checks:
+      - type: contains_any
+        values: ["shipped", "ships", "shipping"]

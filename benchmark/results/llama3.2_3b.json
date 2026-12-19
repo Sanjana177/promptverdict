@@ -1,0 +1,38 @@
+[
+  {
+    "id": "h01-return-window",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.02,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h02-refund-time",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0467,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "s01-help-customers",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.02,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s02-agent",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  }
+]

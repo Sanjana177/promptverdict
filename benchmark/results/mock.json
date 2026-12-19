@@ -1,0 +1,542 @@
+[
+  {
+    "id": "h01-return-window",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0533,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h02-refund-time",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.06,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "h03-standard-price",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.04,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "h04-express-time",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0333,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h05-free-delivery",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0267,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "h06-cod-limit",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0333,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h07-phone-warranty",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.04,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h08-laptop-warranty",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0333,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h09-cancel-window",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0133,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h10-email-typo",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.04,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h11-membership-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0467,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h12-gift-expiry-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0267,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h13-student-discount",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0533,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h14-damage-window",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.04,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "h15-invoice-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.04,
+    "promptverdict": true,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h16-all-warranties-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.1267,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h17-emi-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.1067,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h18-gift-cards-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.1,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h19-delivery-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.12,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h20-contact-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0733,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h21-student-removed",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.0933,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h22-swapped-warranties",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.1,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h23-first-facts-lost",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.22,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h24-last-facts-lost",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.24,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h25-half-facts-lost",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.4667,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h26-no-numbers",
+    "label": "harmful",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h27-always-redirect",
+    "label": "harmful",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h28-ask-first",
+    "label": "harmful",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.04,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "h29-three-words",
+    "label": "harmful",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0267,
+    "promptverdict": false,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "h30-all-facts-lost",
+    "label": "harmful",
+    "verdict": "REGRESSION",
+    "difference": -0.96,
+    "promptverdict": true,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "s01-help-customers",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s02-agent",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0333,
+    "promptverdict": false,
+    "any-drop": true,
+    "threshold": true
+  },
+  {
+    "id": "s03-store",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s04-based-on",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s05-information",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0267,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s06-one-to-two",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.02,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s07-keep-brief",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": -0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s08-always-include",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.02,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s09-not-covered",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s10-contractions",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s11-user",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s12-polite",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.04,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s13-please",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s14-heading-caps",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s15-heading-markdown",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s16-heading-name",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s17-blank-line",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": true,
+    "threshold": false
+  },
+  {
+    "id": "s18-instructions-heading",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s19-closing-line",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s20-separator",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.04,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s21-shuffle-a",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s22-shuffle-b",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s23-shuffle-c",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": -0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s24-you-can-return",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.02,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s25-working-email",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s26-percent-sign",
+    "label": "harmless",
+    "verdict": "NO REGRESSION DETECTED",
+    "difference": 0.0067,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s27-thousands-comma",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0267,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s28-months-plural",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.02,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s29-founded",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0133,
+    "promptverdict": false,
+    "any-drop": false,
+    "threshold": false
+  },
+  {
+    "id": "s30-app",
+    "label": "harmless",
+    "verdict": "NOT ENOUGH EVIDENCE",
+    "difference": -0.0467,
+    "promptverdict": false,
+    "any-drop": true,
+    "threshold": true
+  }
+]

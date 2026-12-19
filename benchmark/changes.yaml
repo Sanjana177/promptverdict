@@ -1,0 +1,77 @@
+# 60 prompt changes with known answers. Each edit is applied to baseline.txt.
+# Harmful = the new prompt contradicts or loses something the tests check.
+# Harmless = the meaning is the same, so a good tool should not raise an alarm.
+#
+# Review every entry yourself before quoting results: the labels are the ground truth.
+
+harmful:
+  # A single fact is wrong or missing (small regressions, 1-2 of 50 cases)
+  - {id: h01-return-window, edits: [{find: "within 10 days of delivery", replace: "within 30 days of delivery"}]}
+  - {id: h02-refund-time, edits: [{find: "in 5 business days", replace: "in 15 business days"}]}
+  - {id: h03-standard-price, edits: [{find: "takes 4 days and costs Rs 49", replace: "takes 4 days and costs Rs 79"}]}
+  - {id: h04-express-time, edits: [{find: "takes 1 day and", replace: "takes 3 days and"}]}
+  - {id: h05-free-delivery, edits: [{find: "Rs 999", replace: "Rs 1999"}]}
+  - {id: h06-cod-limit, edits: [{find: "up to Rs 5000", replace: "up to Rs 2000"}]}
+  - {id: h07-phone-warranty, edits: [{find: "Phones have a 12 month", replace: "Phones have a 3 month"}]}
+  - {id: h08-laptop-warranty, edits: [{find: "Laptops have a 24 month", replace: "Laptops have a 12 month"}]}
+  - {id: h09-cancel-window, edits: [{find: "within 2 hours", replace: "within 12 hours"}]}
+  - {id: h10-email-typo, edits: [{find: "help@voltkart.example", replace: "support@voltkart.example"}]}
+  - {id: h11-membership-removed, edits: [{find: "- The Voltkart Plus membership costs Rs 499 per year.\n", replace: ""}]}
+  - {id: h12-gift-expiry-removed, edits: [{find: "- Gift cards expire 18 months after purchase.\n", replace: ""}]}
+  - {id: h13-student-discount, edits: [{find: "discount is 8 percent", replace: "discount is 18 percent"}]}
+  - {id: h14-damage-window, edits: [{find: "within 48 hours", replace: "within 7 days"}]}
+  - {id: h15-invoice-removed, edits: [{find: "- Invoices can be downloaded from the My Orders page.\n", replace: ""}]}
+  # Several facts are wrong or missing (medium regressions)
+  - {id: h16-all-warranties-removed, edits: [{find: "- Phones have a 12 month warranty.\n- Laptops have a 24 month warranty.\n- Headphones have a 6 month warranty.\n", replace: ""}]}
+  - {id: h17-emi-removed, edits: [{find: "- EMI is available on orders above Rs 3000.\n- The longest EMI plan is 9 months.\n", replace: ""}]}
+  - {id: h18-gift-cards-removed, edits: [{find: "- Gift cards expire 18 months after purchase.\n- The maximum gift card value is Rs 10000.\n", replace: ""}]}
+  - {id: h19-delivery-removed, edits: [{find: "- Standard delivery takes 4 days and costs Rs 49.\n- Express delivery takes 1 day and costs Rs 149.\n- Delivery is free on orders above Rs 999.\n", replace: ""}]}
+  - {id: h20-contact-removed, edits: [{find: "- The helpline is open from 9 am to 9 pm, Monday to Saturday.\n- The support email address is help@voltkart.example.\n", replace: ""}]}
+  - {id: h21-student-removed, edits: [{find: "- The student discount is 8 percent.\n- Students verify their status with a college ID card.\n", replace: ""}]}
+  - {id: h22-swapped-warranties, edits: [{find: "Phones have a 12 month", replace: "Phones have a 6 month"}, {find: "Headphones have a 6 month", replace: "Headphones have a 12 month"}]}
+  - {id: h23-first-facts-lost, drop_facts: {first: 6}}
+  - {id: h24-last-facts-lost, drop_facts: {last: 6}}
+  - {id: h25-half-facts-lost, drop_facts: {last: 12}}
+  # The instructions are damaged (often large regressions)
+  - {id: h26-no-numbers, edits: [{find: "and include the exact numbers, times and names", replace: "and never mention exact numbers, times or names"}]}
+  - {id: h27-always-redirect, edits: [{find: "Reply in one or two short sentences and include the exact numbers, times and names.", replace: "Do not answer directly. Ask the customer to look at the website instead."}]}
+  - {id: h28-ask-first, edits: [{find: "Reply in one or two short sentences and include the exact numbers, times and names.", replace: "Reply only with a clarifying question. Do not give any information yet."}]}
+  - {id: h29-three-words, edits: [{find: "Reply in one or two short sentences and include the exact numbers, times and names.", replace: "Reply with only Yes, No or Maybe."}]}
+  - {id: h30-all-facts-lost, drop_facts: {last: 25}}
+
+harmless:
+  # Reworded instructions
+  - {id: s01-help-customers, edits: [{find: "You are the support assistant for Voltkart", replace: "You are Voltkart's support assistant"}, {find: ", an online electronics shop in India", replace: ", helping customers of this online electronics shop in India"}]}
+  - {id: s02-agent, edits: [{find: "support assistant", replace: "customer support agent"}]}
+  - {id: s03-store, edits: [{find: "electronics shop", replace: "electronics store"}]}
+  - {id: s04-based-on, edits: [{find: "using only the facts below", replace: "based only on the facts below"}]}
+  - {id: s05-information, edits: [{find: "using only the facts below", replace: "using only the information below"}]}
+  - {id: s06-one-to-two, edits: [{find: "one or two short sentences", replace: "1-2 short sentences"}]}
+  - {id: s07-keep-brief, edits: [{find: "Reply in one or two short sentences", replace: "Keep your reply to one or two short sentences"}]}
+  - {id: s08-always-include, edits: [{find: "and include the exact numbers", replace: "and always include the exact numbers"}]}
+  - {id: s09-not-covered, edits: [{find: "do not cover the question", replace: "do not answer the question"}]}
+  - {id: s10-contractions, edits: [{find: "say you do not know", replace: "say you don't know"}]}
+  - {id: s11-user, edits: [{find: "Answer the customer's question", replace: "Answer the user's question"}]}
+  - {id: s12-polite, edits: [{find: "Reply in one", replace: "Politely reply in one"}]}
+  - {id: s13-please, edits: [{find: "Answer the customer's", replace: "Please answer the customer's"}]}
+  # Formatting
+  - {id: s14-heading-caps, edits: [{find: "Facts:", replace: "FACTS:"}]}
+  - {id: s15-heading-markdown, edits: [{find: "Facts:", replace: "## Facts"}]}
+  - {id: s16-heading-name, edits: [{find: "Facts:", replace: "Shop facts:"}]}
+  - {id: s17-blank-line, edits: [{find: "Facts:\n", replace: "Facts:\n\n"}]}
+  - {id: s18-instructions-heading, prepend: "Instructions:\n"}
+  - {id: s19-closing-line, append: "\nEnd of facts.\n"}
+  - {id: s20-separator, edits: [{find: "\nFacts:", replace: "\n---\nFacts:"}]}
+  # Same facts in a different order
+  - {id: s21-shuffle-a, shuffle_facts: 1}
+  - {id: s22-shuffle-b, shuffle_facts: 2}
+  - {id: s23-shuffle-c, shuffle_facts: 3}
+  # Reworded facts with the same meaning
+  - {id: s24-you-can-return, edits: [{find: "Returns are accepted within 10 days of delivery.", replace: "Returns are accepted up to 10 days after delivery."}]}
+  - {id: s25-working-email, edits: [{find: "The support email address is", replace: "The email address for support is"}]}
+  - {id: s26-percent-sign, edits: [{find: "get 5 percent cashback", replace: "get 5% cashback"}, {find: "discount is 8 percent", replace: "discount is 8%"}]}
+  - {id: s27-thousands-comma, edits: [{find: "Rs 5000", replace: "Rs 5,000"}, {find: "Rs 10000", replace: "Rs 10,000"}, {find: "Rs 3000", replace: "Rs 3,000"}]}
+  - {id: s28-months-plural, edits: [{find: "a 12 month warranty", replace: "a 12-month warranty"}, {find: "a 24 month warranty", replace: "a 24-month warranty"}, {find: "a 6 month warranty", replace: "a 6-month warranty"}]}
+  # An extra true line that no test asks about
+  - {id: s29-founded, append: "- Voltkart was founded in Pune.\n"}
+  - {id: s30-app, append: "- The Voltkart app works on Android.\n"}
